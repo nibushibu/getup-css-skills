@@ -446,7 +446,7 @@ license: MIT
     - reset / base
     - クラスのない HTML（Markdown や CMS が出力する本文）を包む `.c-prose` の中
     - 表のセル（`.c-table :where(th, td)`）
-  - どの場合も `:where()` で包み、[0,1,0] に保つ。先頭の打ち消しだけは、4 節のとおり `> :first-child`（[0,2,0]）で書く（`.c-prose` の入れ物の中の打ち消しを除く）。
+  - どの場合も `:where()` で包み、[0,1,0] に保つ。`*` は詳細度に数えないので、包まなくてよい（`.c-prose > *`）。先頭の打ち消しだけは、4 節のとおり `> :first-child`（[0,2,0]）で書く（`.c-prose` の入れ物の中の打ち消しを除く）。
 - `.c-prose` は、クラスのない HTML に、要素セレクタで見た目と文脈の余白を与える部品。components の先頭に置く（2 節）。
   - 見た目（見出しの大きさ、区切り線など）は、直下の子に限らず、子孫の要素に当てる（`.c-prose :where(h2)`）。
   - `.c-prose` 自身には、継承されるプロパティ（`color`、`line-height` など）を書かない。継承された値は、`.c-prose-end` で打ち消せないため。
@@ -473,8 +473,8 @@ license: MIT
   }
 
   /* 文脈の余白は、直下の子と、流れを作る入れ物の子に付ける */
-  .c-prose > :where(*),
-  .c-prose :where(blockquote, li, dd) > :where(*) {
+  .c-prose > *,
+  .c-prose :where(blockquote, li, dd) > * {
     margin-block-start: var(--_prose-space);
   }
 
@@ -488,7 +488,7 @@ license: MIT
   }
 
   /* prose の中に埋め込む部品から、prose の指定を打ち消す（.c-prose の直後に置く） */
-  .c-prose-end :where(*) {
+  .c-prose-end * {
     all: revert-layer;
   }
   ```
