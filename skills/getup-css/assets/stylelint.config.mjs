@@ -44,8 +44,10 @@ export default {
      * `div.c-foo` のような型修飾。詳細度を無駄に上げるうえ、要素を固定してしまう。
      * `:where()` の中の型（`.c-foo:where(ul)`）も検査されるが、こちらは詳細度に数えないので、
      * 要素を固定してよい理由があれば、無効化コメントで通す。
+     * 属性との組み合わせ（`:where(iframe[src*="youtube"])`）は検査しない。属性は特定の要素と結び付いて
+     * いることが多く、要素名を添えるのが自然なため。`:where()` に入れることは、書く側が守る。
      */
-    "selector-no-qualifying-type": true,
+    "selector-no-qualifying-type": [true, { ignore: ["attribute"] }],
 
     // 優先順はレイヤーと記述順で決める。`!important` はその仕組みを迂回する
     "declaration-no-important": true,
